@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');const {calculate,initial,normalize}=require('./dist/calculator.js');
+const defaults=initial();assert.deepEqual(calculate(defaults),{rice:500,water:600,cooked:1200,vinegar:100,sugar:60,salt:15,nori:8,pieces:64,perPerson:125,empty:false});
+assert.equal(calculate({...defaults,meal:'side',appetite:'light'}).rice,240);
+assert.equal(calculate({...defaults,buffer:true}).rice,550);
+const mixed=calculate({...defaults,mode:'mix'});assert.equal(mixed.rice,408);assert.equal(mixed.nori,4);assert.equal(mixed.pieces,64);
+const empty={...defaults,mode:'mix',quantities:{hosomaki:0,uramaki:0,temaki:0,nigiri:0,gunkan:0}};assert.equal(calculate(empty).empty,true);assert.equal(calculate(empty).nori,0);
+assert.equal(calculate({...empty,quantities:{...empty.quantities,gunkan:9}}).nori,2);
+assert.equal(calculate({...empty,quantities:{...empty.quantities,nigiri:1}}).salt,0.2);
+assert.equal(normalize({...defaults,guests:-8}).guests,1);assert.equal(normalize({...defaults,guests:10000}).guests,100);
+assert.equal(normalize({...defaults,quantities:{hosomaki:'bad',nigiri:-1,uramaki:500}}).quantities.uramaki,200);
+console.log('Passed: default meal, appetite, buffer, mixed sum, empty state, nori rounding, seasoning precision, input bounds.');
