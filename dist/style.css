@@ -6,3 +6,4 @@ h1{font-size:40px;letter-spacing:-1.6px}.intro-copy{font-size:13px}.brand small{
 .mix-unit{width:28px}legend{flex-wrap:wrap;gap:4px 12px}
 
 .brand{font-size:27px;letter-spacing:-1.2px}.brand small{margin-left:14px;padding-left:14px}@media(max-width:620px){.brand{font-size:23px}.brand-mark{margin-right:7px}nav{font-size:10px}footer .brand{font-size:21px}}@media(max-width:400px){.brand{font-size:21px}nav{max-width:74px;line-height:1.4;text-align:right}}
+.brand>span:not(.brand-mark){margin-left:5px}
