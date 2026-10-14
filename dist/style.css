@@ -4,3 +4,5 @@
 h1{font-size:40px;letter-spacing:-1.6px}.intro-copy{font-size:13px}.brand small{letter-spacing:1.2px}.meal-options strong{font-size:12px}.hint{line-height:1.9}.guide h2{line-height:1.35}.rice-art>span{letter-spacing:.3px}.result-footnote{line-height:1.7}@media(max-width:800px){h1{font-size:32px}.meal-options label{gap:7px}.meal-options strong{font-size:11px}}@media(max-width:620px){h1{font-size:29px}.intro-copy{font-size:12px;max-width:240px}.rice-art{right:0;bottom:7px;width:83px}.rice-art svg{width:83px}.section-top h2{font-size:16px}.meal-options strong{font-size:11px}.meal-options small{font-size:9px}.hint{font-size:11px}.guide h2{font-size:27px}}
 
 .mix-unit{width:28px}legend{flex-wrap:wrap;gap:4px 12px}
+
+.brand{font-size:27px;letter-spacing:-1.2px}.brand small{margin-left:14px;padding-left:14px}@media(max-width:620px){.brand{font-size:23px}.brand-mark{margin-right:7px}nav{font-size:10px}footer .brand{font-size:21px}}@media(max-width:400px){.brand{font-size:21px}nav{max-width:74px;line-height:1.4;text-align:right}}
