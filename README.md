@@ -1,9 +1,9 @@
-# HowSushi 寿司米计算器
+# HowSushi Rice Planner
 
-独立静态页面，默认按 4 人主餐计算。可切换混合寿司数量、调整食量及 10% 余量，生成可勾选、复制、下载和打印的采购清单。方案保存在浏览器本地。
+A responsive, buildless calculator. Defaults to four guests having sushi as a main meal. Supports appetite and meal adjustments, five mixed sushi types, a 10% cushion, and a shopping checklist with copy, text download and print actions. State is saved in the visitor’s browser.
 
-运行预览：`node preview.cjs`，访问 http://127.0.0.1:4173 。验证公式：`node test-calculator.cjs` 。
+Preview: `node preview.cjs` then open http://127.0.0.1:4173 . Check calculations: `node test-calculator.cjs` . No dependency installation or build is needed.
 
-`dist/index.html` 页面结构，`dist/style.css` 响应式样式，`dist/calculator.js` 独立计算模块，`dist/app.js` 交互与清单。无需构建或安装依赖。
+`dist/index.html`: page structure. `dist/style.css`: responsive and print styling. `dist/calculator.js`: pure calculation module. `dist/app.js`: UI, local storage and shopping list.
 
-采购清单为米饭基础材料与海苔，不推测鱼和蔬菜用量。水量、生熟重量和调味料为估算参数，用户应按米包装与设备说明调整。默认语言为简体中文。
+The shopping list covers rice, seasoning and nori, not unspecified fish or vegetable fillings. Ratios are estimates; rice packaging and equipment instructions take precedence. All user-facing text is English.

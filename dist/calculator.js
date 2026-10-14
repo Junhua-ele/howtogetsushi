@@ -1,10 +1,10 @@
 (function(root) {
   const types = [
-    {id:'hosomaki',name:'细卷',en:'Hosomaki',unit:'卷',rice:36,nori:0.5,pieces:6,default:4,icon:'roll'},
-    {id:'uramaki',name:'反卷',en:'Uramaki',unit:'卷',rice:50,nori:0.5,pieces:8,default:4,icon:'inside'},
-    {id:'temaki',name:'手卷',en:'Temaki',unit:'个',rice:23,nori:0.5,pieces:1,default:0,icon:'cone'},
-    {id:'nigiri',name:'握寿司',en:'Nigiri',unit:'块',rice:8,nori:0,pieces:1,default:8,icon:'nigiri'},
-    {id:'gunkan',name:'军舰',en:'Gunkan',unit:'块',rice:7,nori:0.125,pieces:1,default:0,icon:'boat'}
+    {id:'hosomaki',name:'Hosomaki',en:'Hosomaki',unit:'roll',rice:36,nori:0.5,pieces:6,default:4,icon:'roll'},
+    {id:'uramaki',name:'Uramaki',en:'Uramaki',unit:'roll',rice:50,nori:0.5,pieces:8,default:4,icon:'inside'},
+    {id:'temaki',name:'Temaki',en:'Temaki',unit:'piece',rice:23,nori:0.5,pieces:1,default:0,icon:'cone'},
+    {id:'nigiri',name:'Nigiri',en:'Nigiri',unit:'piece',rice:8,nori:0,pieces:1,default:8,icon:'nigiri'},
+    {id:'gunkan',name:'Gunkan',en:'Gunkan',unit:'piece',rice:7,nori:0.125,pieces:1,default:0,icon:'boat'}
   ];
   const initial = () => ({mode:'people',guests:4,meal:'main',appetite:'normal',buffer:false,quantities:Object.fromEntries(types.map(t=>[t.id,t.default]))});
   function clamp(value,min,max,fallback) {const n=Number(value);return Number.isFinite(n)?Math.max(min,Math.min(max,Math.round(n))):fallback;}
