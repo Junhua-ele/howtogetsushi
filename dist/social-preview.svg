@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <rect width="1200" height="630" fill="#f8f7f3"/>
 <circle cx="82" cy="76" r="25" fill="#25332c"/><circle cx="82" cy="76" r="17" fill="#f5f2e7"/><circle cx="82" cy="76" r="9" fill="#d98061"/>
-<text x="125" y="89" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#252d29">how to make <tspan fill="#c65a35">sushi</tspan></text>
+<text x="125" y="89" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#252d29">How to make sushi: <tspan fill="#c65a35">Sushi Rice Calculator</tspan></text>
 <path d="M60 128h1080" stroke="#e0e2d8"/>
 <text x="64" y="210" font-family="Arial,sans-serif" font-size="16" letter-spacing="3" fill="#738078">LESS GUESSING. MORE GOOD SUSHI.</text>
 <text x="60" y="300" font-family="Arial,sans-serif" font-size="68" font-weight="700" letter-spacing="-2" fill="#252d29">Sushi rice</text>
