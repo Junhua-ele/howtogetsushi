@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f8f7f3"/>
+<circle cx="82" cy="76" r="25" fill="#25332c"/><circle cx="82" cy="76" r="17" fill="#f5f2e7"/><circle cx="82" cy="76" r="9" fill="#d98061"/>
+<text x="125" y="89" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#252d29">how to make <tspan fill="#c65a35">sushi</tspan></text>
+<path d="M60 128h1080" stroke="#e0e2d8"/>
+<text x="64" y="210" font-family="Arial,sans-serif" font-size="16" letter-spacing="3" fill="#738078">LESS GUESSING. MORE GOOD SUSHI.</text>
+<text x="60" y="300" font-family="Arial,sans-serif" font-size="68" font-weight="700" letter-spacing="-2" fill="#252d29">Sushi rice</text>
+<text x="60" y="380" font-family="Arial,sans-serif" font-size="68" font-weight="700" letter-spacing="-2" fill="#c65a35">calculator.</text>
+<text x="64" y="442" font-family="Arial,sans-serif" font-size="23" fill="#606c62">Plan by guests. Mix sushi types. Make a shopping list.</text>
+<rect x="65" y="492" width="241" height="46" rx="6" fill="#c65a35"/><text x="87" y="522" font-family="Arial,sans-serif" font-size="20" fill="#fff">howtogetsushi.com</text>
+<ellipse cx="956" cy="420" rx="135" ry="15" fill="#e3dfd2"/>
+<path d="M823 295h266c-10 86-60 126-133 126s-124-40-133-126" fill="#d9a175"/>
+<ellipse cx="956" cy="295" rx="133" ry="43" fill="#fffdf7"/>
+<g fill="#dad5c6"><ellipse cx="882" cy="288" rx="14" ry="4"/><ellipse cx="940" cy="272" rx="14" ry="4"/><ellipse cx="999" cy="295" rx="14" ry="4"/><ellipse cx="922" cy="312" rx="14" ry="4"/><ellipse cx="1038" cy="279" rx="14" ry="4"/></g>
+<path d="M898 233c-22-27 20-36 0-62m58 52c-22-27 20-36 0-62m58 72c-22-27 20-36 0-62" fill="none" stroke="#d4cbb9" stroke-width="5" stroke-linecap="round"/>
+</svg>
