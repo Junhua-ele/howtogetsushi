@@ -328,5 +328,130 @@
     <p>Amounts are estimates. Follow your rice packaging and local food-safety advice when they differ. <a href="sitemap.xml">Sitemap</a></p>
   </div>
 </footer>
+<script>
+/* Calculator funnel analytics: start -> result -> shopping-list export.
+   Defers to whatever analytics the page already loads and stays a no-op
+   when none is present. Each step fires at most once per page load. */
+(function () {
+  "use strict";
+  if (window.__sushiFunnelWired) { return; }
+  window.__sushiFunnelWired = true;
+
+  var fired = { start: false, result: false };
+  var lastExportAt = 0;
+  var observer = null;
+  var poller = null;
+  var pollTicks = 0;
+
+  function emit(name, props) {
+    var payload = props || {};
+    var event = { event: name };
+    for (var key in payload) {
+      if (Object.prototype.hasOwnProperty.call(payload, key)) { event[key] = payload[key]; }
+    }
+    var dispatchers = [
+      function () { if (typeof window.gtag !== "function") { return false; } window.gtag("event", name, payload); return true; },
+      function () { if (typeof window.plausible !== "function") { return false; } window.plausible(name, { props: payload }); return true; },
+      function () { if (typeof window.va !== "function") { return false; } window.va("event", { name: name, data: payload }); return true; },
+      function () { if (!window.umami || typeof window.umami.track !== "function") { return false; } window.umami.track(name, payload); return true; },
+      function () { if (!window._paq || typeof window._paq.push !== "function") { return false; } window._paq.push(["trackEvent", name, payload.method || ""]); return true; },
+      function () { if (typeof window.sushiTrack !== "function") { return false; } window.sushiTrack(name, payload); return true; },
+      function () { if (typeof window.trackEvent !== "function") { return false; } window.trackEvent(name, payload); return true; },
+      function () { if (typeof window.track !== "function") { return false; } window.track(name, payload); return true; },
+      function () { if (!window.dataLayer || typeof window.dataLayer.push !== "function") { return false; } window.dataLayer.push(event); return true; }
+    ];
+    for (var i = 0; i < dispatchers.length; i += 1) {
+      try { if (dispatchers[i]()) { return; } } catch (error) { /* fall through to the next integration */ }
+    }
+  }
+  window.sushiFunnelTrack = emit;
+
+  function insideChecklist(node) {
+    return !!(node.closest && node.closest(".shopping-item,.list-actions,#toast,.site-footer,#reset"));
+  }
+
+  function calculatorTarget(node) {
+    var tag = (node.tagName || "").toUpperCase();
+    if (insideChecklist(node)) { return false; }
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") { return true; }
+    return !!(node.closest && node.closest(".stepper,.tabs,.segmented,.mix-row"));
+  }
+
+  function hasResult() {
+    var list = document.querySelector(".results");
+    if (!list) { return false; }
+    var items = list.querySelectorAll("li");
+    for (var i = 0; i < items.length; i += 1) {
+      var text = (items[i].textContent || "").replace(/\s+/g, " ").trim();
+      if (text.length > 1) { return true; }
+    }
+    return false;
+  }
+
+  function stopWatching() {
+    if (observer) { observer.disconnect(); observer = null; }
+    if (poller) { window.clearInterval(poller); poller = null; }
+  }
+
+  function checkResult() {
+    if (fired.result || !fired.start) { return; }
+    if (!hasResult()) { return; }
+    fired.result = true;
+    emit("calculator_result");
+    stopWatching();
+  }
+
+  function noteStart(event) {
+    if (fired.start) { return; }
+    var node = event.target;
+    if (!node || node.nodeType !== 1) { return; }
+    if (!calculatorTarget(node)) { return; }
+    fired.start = true;
+    emit("calculator_start");
+    checkResult();
+  }
+
+  function exportMethod(node) {
+    var label = ((node.getAttribute && (node.getAttribute("data-action") || node.getAttribute("aria-label") || node.id)) || "") + " " + (node.textContent || "");
+    label = label.toLowerCase();
+    if (label.indexOf("copy") > -1) { return "copy"; }
+    if (label.indexOf("print") > -1) { return "print"; }
+    if (label.indexOf("download") > -1 || label.indexOf("save") > -1 || label.indexOf(".txt") > -1) { return "download"; }
+    return "list";
+  }
+
+  function emitExport(method) {
+    var now = Date.now();
+    if (now - lastExportAt < 700) { return; }
+    lastExportAt = now;
+    emit("shopping_list_export", { method: method });
+  }
+
+  function noteExport(event) {
+    var node = event.target;
+    if (!node || node.nodeType !== 1) { return; }
+    var button = node.closest && node.closest(".list-actions button,.list-actions a,[data-export]");
+    if (!button) { return; }
+    emitExport(exportMethod(button));
+  }
+
+  document.addEventListener("input", noteStart, true);
+  document.addEventListener("change", noteStart, true);
+  document.addEventListener("click", noteStart, true);
+  document.addEventListener("click", noteExport, true);
+  window.addEventListener("beforeprint", function () { emitExport("print"); });
+
+  if (typeof window.MutationObserver === "function" && document.body) {
+    observer = new window.MutationObserver(checkResult);
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  poller = window.setInterval(function () {
+    pollTicks += 1;
+    if (pollTicks > 600) { stopWatching(); return; }
+    checkResult();
+  }, 800);
+  window.addEventListener("pagehide", stopWatching);
+}());
+</script>
 </body>
 </html>
