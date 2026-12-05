@@ -1,190 +1,332 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How to make sushi: Sushi Rice Calculator</title>
-  <meta name="description" content="How much sushi rice per person? Use our free calculator to plan rice, water, vinegar and nori by guests or mixed sushi types, with a printable shopping list.">
-  <link rel="canonical" href="https://howtogetsushi.com/">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:site_name" content="How to make sushi: Sushi Rice Calculator">
-  <meta property="og:title" content="How to make sushi: Sushi Rice Calculator">
-  <meta property="og:description" content="Plan your sushi night: calculate dry rice, water, seasoning and nori by guests or mixed sushi types. Take a ready-to-use shopping list with you.">
-  <meta property="og:url" content="https://howtogetsushi.com/">
-  <meta property="og:image" content="https://howtogetsushi.com/social-preview.png">
-  <meta property="og:image:secure_url" content="https://howtogetsushi.com/social-preview.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Sushi rice calculator: plan rice, water and seasoning, and make a shopping list.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="How to make sushi: Sushi Rice Calculator">
-  <meta name="twitter:description" content="Free sushi rice calculator for guests or mixed sushi types, with a printable shopping list.">
-  <meta name="twitter:image" content="https://howtogetsushi.com/social-preview.png">
-  <meta name="twitter:image:alt" content="Sushi rice calculator: plan rice, water and seasoning, and make a shopping list.">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-  <meta name="theme-color" content="#f8f7f3">
-  <link rel="stylesheet" href="style.css">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://howtogetsushi.com/#website",
-      "url": "https://howtogetsushi.com/",
-      "name": "How to make sushi: Sushi Rice Calculator",
-      "inLanguage": "en",
-      "description": "Free sushi rice calculator and a practical guide to making sushi rice at home."
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://howtogetsushi.com/#webpage",
-      "url": "https://howtogetsushi.com/",
-      "name": "How to make sushi: Sushi Rice Calculator",
-      "description": "Calculate dry sushi rice, water, seasoning and nori by guests or mixed sushi types, with a printable shopping list.",
-      "isPartOf": {
-        "@id": "https://howtogetsushi.com/#website"
-      },
-      "inLanguage": "en",
-      "mainEntity": {
-        "@id": "https://howtogetsushi.com/#calculator-app"
-      },
-      "primaryImageOfPage": {
-        "@type": "ImageObject",
-        "url": "https://howtogetsushi.com/social-preview.png",
-        "width": 1200,
-        "height": 630
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "@id": "https://howtogetsushi.com/#calculator-app",
-      "url": "https://howtogetsushi.com/#calculator",
-      "name": "Sushi Rice Calculator",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Any",
-      "browserRequirements": "Requires JavaScript for interactive calculations.",
-      "inLanguage": "en",
-      "isAccessibleForFree": true,
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "featureList": [
-        "Calculate sushi rice per person",
-        "Combine five sushi types",
-        "Adjust appetite and meal size",
-        "Add a 10% preparation cushion",
-        "Copy, download and print a shopping list"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://howtogetsushi.com/#faq",
-      "isPartOf": {
-        "@id": "https://howtogetsushi.com/#webpage"
-      },
-      "inLanguage": "en",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is the sushi rice-to-water ratio?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "This calculator uses 1.2 ml water per gram of dry rice: 100 g rice needs 120 ml water. Soaking water is included in that total. Water requirements vary by rice and cooker, so follow your rice packaging and equipment instructions first."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I use ready-made sushi vinegar?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. The calculator assumes unseasoned rice vinegar with separate sugar and salt. If you use ready-made seasoned sushi vinegar, follow its label instead and avoid adding the calculated sugar and salt again."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How much rice should I plan per person?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Start with 125 g dry rice per adult for a main meal, or 75 g when serving other dishes. Adjust for appetite. If you know your roll or piece counts, Mix & match gives a more direct estimate."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What counts as one roll?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Hosomaki is one half-sheet nori roll, typically cut into 6 pieces. Uramaki is one half-sheet roll, typically cut into 8. Temaki, nigiri and gunkan are counted individually. Cutting a roll into more pieces does not change its rice quantity."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Will my plan be saved?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Your plan and checklist are saved in this browser. Copy, download or print the list to take it shopping. Changing the plan resets checked items so you can confirm the new amounts."
-          }
-        }
-      ]
-    }
-  ]
-}
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sushi Rice Calculator: How to Cook Perfect Sushi Rice</title>
+<meta name="description" content="Use the sushi rice calculator to plan dry rice, water and vinegar per person. Then learn how to cook sushi rice, from choosing rice to fixes and storage.">
+<link rel="canonical" href="https://howtogetsushi.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="how to make sushi">
+<meta property="og:title" content="Sushi Rice Calculator: How to Cook Perfect Sushi Rice">
+<meta property="og:description" content="Use the sushi rice calculator to plan dry rice, water and vinegar per person. Then learn how to cook sushi rice, from choosing rice to fixes and storage.">
+<meta property="og:url" content="https://howtogetsushi.com/">
+<meta property="og:image" content="https://howtogetsushi.com/social-preview.png">
+<meta property="og:image:alt" content="Sushi rice calculator next to a bowl of seasoned sushi rice">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sushi Rice Calculator: How to Cook Perfect Sushi Rice">
+<meta name="twitter:description" content="Plan sushi rice per person, then cook it at home with or without a rice cooker.">
+<meta name="twitter:image" content="https://howtogetsushi.com/social-preview.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://howtogetsushi.com/#website","url":"https://howtogetsushi.com/","name":"how to make sushi","description":"Sushi rice calculator and home cooking guides for sushi rice.","inLanguage":"en"},{"@type":"WebPage","@id":"https://howtogetsushi.com/#webpage","url":"https://howtogetsushi.com/","name":"Sushi Rice Calculator: How to Cook Perfect Sushi Rice","description":"Use the sushi rice calculator to plan dry rice, water and vinegar per person. Then learn how to cook sushi rice, from choosing rice to fixes and storage.","isPartOf":{"@id":"https://howtogetsushi.com/#website"},"about":{"@id":"https://howtogetsushi.com/#app"},"inLanguage":"en"},{"@type":"WebApplication","@id":"https://howtogetsushi.com/#app","name":"Sushi Rice Calculator","url":"https://howtogetsushi.com/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@id":"https://howtogetsushi.com/#webpage"}},{"@type":"FAQPage","@id":"https://howtogetsushi.com/#faq","isPartOf":{"@id":"https://howtogetsushi.com/#webpage"},"mainEntity":[{"@type":"Question","name":"How much dry rice do I need per person for sushi?","acceptedAnswer":{"@type":"Answer","text":"As a main meal, plan about 125 g dry rice per person; with other dishes, about 75 g. The calculator adjusts these numbers for a light or hungry appetite and for a 10% cushion."}},{"@type":"Question","name":"What is the ratio of vinegar to cooked sushi rice?","acceptedAnswer":{"@type":"Answer","text":"The calculator seasons 100 g dry rice with 20 ml rice vinegar, 12 g sugar and 3 g salt. That is roughly 83 ml vinegar per kilogram of cooked rice, which suits most home sushi."}},{"@type":"Question","name":"Can I make sushi rice without a rice cooker?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use a heavy pot with a tight lid: boil the rinsed rice and water, turn the heat to low, cover and cook for 12 to 15 minutes, then rest off the heat for 10 minutes before seasoning. Small batches also work in a microwave."}},{"@type":"Question","name":"Why is my sushi rice mushy or undercooked?","acceptedAnswer":{"@type":"Answer","text":"Mushy rice usually means too much water or too much stirring; spread it out to let the steam escape and use it for bowls or onigiri. Undercooked rice needs a splash of water, a tight lid and a few more minutes on low heat."}},{"@type":"Question","name":"How long can I keep sushi rice?","acceptedAnswer":{"@type":"Answer","text":"Seasoned rice is best within 2 hours of cooking. Refrigerate leftovers within 2 hours in a shallow covered container and use them within 24 hours, or freeze portions for up to one month and reheat until steaming."}}]}]}
+</script>
+<script src="calculator.js" defer></script>
+<script src="app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#calculator">Skip to the sushi rice calculator</a>
-  <header class="site-header"><a class="brand" href="./" aria-label="How to make sushi: Sushi Rice Calculator home"><span class="brand-mark" aria-hidden="true"><i></i></span><span class="brand-copy">How to make sushi:<small>Sushi Rice Calculator</small></span></a><nav aria-label="Main navigation"><a href="#calculator" class="active">Sushi rice calculator</a><a href="#guide">Rice-making guide <span>↗</span></a><a href="#faq">FAQs</a></nav></header>
-  <main>
-    <section class="intro"><div><p class="eyebrow">THE SUSHI KITCHEN / 01</p><h1>Sushi rice calculator<span>.</span></h1><p class="intro-copy">How much sushi rice per person? Plan dry rice, water and seasoning by guests or mixed sushi types, then take your shopping list with you.</p></div><div class="rice-art" aria-hidden="true"><svg viewBox="0 0 180 130"><ellipse cx="87" cy="114" rx="64" ry="8" fill="#dfdace"/><path d="M24 64h126c-4 32-27 51-63 51S30 96 24 64" fill="#e5a976"/><path d="M24 64h126c-3 11-13 17-63 17S28 75 24 64" fill="#c98e62"/><ellipse cx="87" cy="62" rx="63" ry="20" fill="#fffdf7"/><g fill="#dedbd0"><ellipse cx="49" cy="59" rx="6" ry="2" transform="rotate(-20 49 59)"/><ellipse cx="77" cy="54" rx="6" ry="2"/><ellipse cx="108" cy="62" rx="6" ry="2" transform="rotate(25 108 62)"/><ellipse cx="66" cy="66" rx="5" ry="2"/><ellipse cx="92" cy="70" rx="5" ry="2"/><ellipse cx="124" cy="56" rx="5" ry="2"/></g><path d="M54 40c-12-12 10-17 0-29M82 35c-12-12 10-17 0-29M110 40c-12-12 10-17 0-29" fill="none" stroke="#d4cbb9" stroke-width="2" stroke-linecap="round"/><path d="m125 29 38-19m-35 26 38-19" stroke="#655740" stroke-width="4" stroke-linecap="round"/></svg><span>Less waste. More sushi.</span></div></section>
-    <section id="calculator" class="workspace" aria-label="Sushi rice calculator">
-      <div class="planner">
-        <div class="section-top"><span class="step-number">01</span><h2>Plan your sushi night</h2><button id="reset" class="text-button">Reset ↺</button></div>
-        <div class="mode-tabs" role="tablist" aria-label="Planning mode"><button id="people-tab" role="tab" aria-selected="true" aria-controls="people-panel" tabindex="0">By guests</button><button id="mix-tab" role="tab" aria-selected="false" aria-controls="mix-panel" tabindex="-1">Mix & match</button></div>
-        <div id="people-panel" role="tabpanel" aria-labelledby="people-tab">
-          <div class="guest-row"><div><label for="guests" class="field-title">How many guests?</label><p class="muted">Based on adult portions</p></div><div class="stepper large"><button data-step="guests:-1" aria-label="Fewer guests">−</button><input id="guests" type="number" min="1" max="100" value="4" inputmode="numeric" aria-label="Number of guests"><button data-step="guests:1" aria-label="More guests">+</button></div></div>
-          <fieldset><legend>What’s on the menu?</legend><div class="meal-options"><label><input type="radio" name="meal" value="main" checked><span><strong>Sushi as the main</strong><small>The star of the meal</small></span></label><label><input type="radio" name="meal" value="side"><span><strong>With other dishes</strong><small>Sides, soup or snacks, too</small></span></label></div></fieldset>
-          <fieldset><legend>How hungry is everyone? <span id="appetite-caption">Regular · 125 g dry rice / guest</span></legend><div class="segmented"><button data-appetite="light" aria-pressed="false">Light</button><button data-appetite="normal" aria-pressed="true">Regular</button><button data-appetite="hungry" aria-pressed="false">Hungry</button></div></fieldset>
-          <div class="hint"><span aria-hidden="true">↗</span><p>Know which sushi you’re making? Try <button id="switch-mix" class="inline-button">Mix & match</button> to plan by rolls and pieces.</p></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./">how to make sushi</a>
+    <nav class="site-nav" aria-label="Page sections">
+      <a href="#calculator">Calculator</a>
+      <a href="#rice">Choosing rice</a>
+      <a href="#ratio">Vinegar ratio</a>
+      <a href="#no-cooker">No rice cooker</a>
+      <a href="#fixes">Fixes</a>
+      <a href="#storage">Storage</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="wrap hero">
+    <p class="eyebrow">Free sushi rice planner</p>
+    <h1>Sushi rice calculator</h1>
+    <p class="lede">Work out the dry rice, cooking water and vinegar you need for your guests, then follow the guides below to cook sushi rice at home, even without a rice cooker.</p>
+    <p class="hero-actions">
+      <a class="btn" href="#calculator">Plan my rice</a>
+      <a class="btn ghost" href="#ratio">See the vinegar ratio</a>
+    </p>
+  </section>
+
+  <section class="wrap" id="calculator">
+    <div class="section-head">
+      <h2>Plan your sushi rice</h2>
+      <p>Amounts update as you type. They cover dry rice, water, seasoning and nori, and everything is an estimate you can adjust to your own recipes.</p>
+    </div>
+    <div class="calc-grid">
+      <div class="panel">
+        <div class="tabs" role="tablist" aria-label="Planning mode">
+          <button type="button" id="people-tab" role="tab" aria-selected="true" aria-controls="people-panel" tabindex="0">By guests</button>
+          <button type="button" id="mix-tab" role="tab" aria-selected="false" aria-controls="mix-panel" tabindex="-1">By sushi type</button>
         </div>
-        <div id="mix-panel" role="tabpanel" aria-labelledby="mix-tab" hidden><p class="panel-copy">Add your rolls and pieces. We’ll total everything for you.</p><div id="mix-rows"></div><p class="mix-total" id="mix-summary"></p></div>
-        <div class="buffer-row"><div><label for="buffer">Add a 10% cushion</label><p class="muted">A little extra for practice rolls and rice left in the pot</p></div><label class="switch"><input id="buffer" type="checkbox"><span></span></label></div>
-        <details class="assumptions"><summary>How we calculate <span>+</span></summary><p>Guest mode starts at 125 g dry rice per adult for a main meal, or 75 g with other dishes. Light appetite uses 80%; hungry uses 120%. Mixed mode adds rice for each roll or piece.</p><p>For 100 g dry rice: 120 ml water, 20 ml rice vinegar, 12 g sugar and 3 g salt; estimated yield is 240 g cooked rice. These are planning estimates. Water absorption varies by rice, soaking and equipment; follow your rice packaging first.</p><p>Hosomaki, uramaki and temaki use half a nori sheet per roll. Gunkan uses one sheet per 8 pieces. Nori is rounded up to whole sheets. Guest mode assumes a mixed meal with about 2 sheets per person.</p><a href="https://schoolofsushi.com/how-much-sushi-rice-per-person/" target="_blank" rel="noopener">Rice quantity reference: School of Sushi ↗</a></details>
+
+        <div id="people-panel" role="tabpanel" aria-labelledby="people-tab" tabindex="0">
+          <div class="field">
+            <label for="guests">Number of guests</label>
+            <div class="stepper">
+              <button type="button" data-step="guests:-1" aria-label="Decrease guests">&minus;</button>
+              <input id="guests" type="number" min="1" max="100" value="4" inputmode="numeric" aria-label="Number of guests">
+              <button type="button" data-step="guests:1" aria-label="Increase guests">+</button>
+            </div>
+          </div>
+
+          <fieldset class="field">
+            <legend>How is the sushi served?</legend>
+            <label class="choice"><input type="radio" name="meal" value="main" checked> Main meal</label>
+            <label class="choice"><input type="radio" name="meal" value="side"> With other dishes</label>
+          </fieldset>
+
+          <div class="field">
+            <span class="field-label" id="appetite-label">Appetite</span>
+            <div class="segmented" role="group" aria-labelledby="appetite-label">
+              <button type="button" data-appetite="light" aria-pressed="false">Light</button>
+              <button type="button" data-appetite="normal" aria-pressed="true">Regular</button>
+              <button type="button" data-appetite="hungry" aria-pressed="false">Hungry</button>
+            </div>
+            <p class="hint" id="appetite-caption">Regular &middot; 125 g dry rice / guest</p>
+          </div>
+
+          <label class="check"><input type="checkbox" id="buffer"> Add a 10% cushion of rice and nori</label>
+          <p class="hint">Know your roll counts? <button type="button" class="linkish" id="switch-mix">Plan by sushi type instead</button></p>
+        </div>
+
+        <div id="mix-panel" role="tabpanel" aria-labelledby="mix-tab" tabindex="0" hidden>
+          <div id="mix-rows" class="mix-rows"></div>
+          <p class="mix-summary" id="mix-summary">Add at least one sushi type to get started.</p>
+        </div>
       </div>
-      <aside class="results" aria-label="Ingredient results">
-        <div class="section-top"><span class="step-number">02</span><h2>Your rice plan</h2><span class="live-dot">Updates live</span></div>
-        <div class="result-context" id="result-context">4 guests · Main meal · Regular appetite</div>
-        <div class="rice-result"><span class="eyebrow">UNCOOKED SUSHI RICE</span><div><strong id="rice-value">500</strong><span>g <small>Dry sushi rice</small></span></div><p id="cooked-value">Makes approximately 1,200 g cooked rice</p><span class="rice-note">Shop by dry weight. Roll with cooked rice.</span></div>
-        <div class="water-result"><span><i aria-hidden="true">◌</i> Cooking water</span><strong><span id="water-value">600</span> <small>ml</small></strong></div>
-        <div class="seasoning"><div class="seasoning-title"><h3>Your sushi-zu seasoning</h3><span>Fold into warm rice</span></div><div class="seasoning-grid"><div><span>Rice vinegar</span><strong id="vinegar-value">100</strong><small>ml</small></div><div><span>Sugar</span><strong id="sugar-value">60</strong><small>g</small></div><div><span>Salt</span><strong id="salt-value">15</strong><small>g</small></div></div></div>
-        <p class="result-footnote">Use unseasoned rice vinegar. For ready-made sushi vinegar, follow the label and avoid adding extra sugar or salt.</p>
-      </aside>
-    </section>
-    <section id="shopping" class="shopping-section"><div class="shopping-heading"><div class="section-top"><span class="step-number">03</span><h2>Your shopping list</h2></div><p>Check off what you have. Shop for what you need.</p><div class="list-actions"><button id="copy" class="primary-button">Copy list <span>↗</span></button><button id="download" class="outline-button">Download .txt</button><button id="print" class="outline-button">Print</button></div><span id="list-progress" class="list-progress">0 / 5 ready</span></div><div class="shopping-list"><div class="list-header"><span>Ingredient</span><span>Amount needed</span></div><div id="shopping-items"></div><p class="shopping-note">This list covers rice, seasoning and nori. Add fish, vegetables and fillings from your chosen recipes.</p></div></section>
-    <section id="rice-per-person" class="rice-reference" aria-labelledby="rice-reference-title">
-      <p class="eyebrow">SUSHI RICE PORTION GUIDE</p>
-      <h2 id="rice-reference-title">How much sushi rice per person?</h2>
-      <p>For an adult main meal, start with <strong>125 g of uncooked sushi rice per person</strong>, yielding about 300 g cooked rice. With other dishes, start with 75 g dry rice. For four adults eating sushi as the main meal, plan 500 g dry rice and about 1,200 g cooked rice. Adjust for appetite in the <a href="#calculator">sushi rice calculator</a>.</p>
-      <div class="table-scroll"><table><caption>Dry rice amounts by sushi type</caption><thead><tr><th scope="col">Sushi type</th><th scope="col">Portion unit</th><th scope="col">Dry rice</th></tr></thead><tbody>
-        <tr><th scope="row">Hosomaki (thin roll)</th><td>1 half-sheet roll</td><td>36 g</td></tr>
-        <tr><th scope="row">Uramaki (inside-out roll)</th><td>1 half-sheet roll</td><td>50 g</td></tr>
-        <tr><th scope="row">Temaki (hand roll)</th><td>1 hand roll</td><td>23 g</td></tr>
-        <tr><th scope="row">Nigiri</th><td>1 piece</td><td>8 g</td></tr>
-        <tr><th scope="row">Gunkan</th><td>1 piece</td><td>7 g</td></tr>
-      </tbody></table></div>
-      <p class="reference-note">These are planning estimates, not fixed serving sizes. This calculator assumes about 2.4 times the dry weight after cooking. Roll size, rice variety and cooking method affect the result. See <a href="#guide">how to make sushi rice</a> for the preparation steps.</p>
-    </section>
-    <section id="guide" class="guide"><div class="guide-intro"><p class="eyebrow">A LITTLE KNOW-HOW</p><h2>How to make<br>sushi rice.</h2><p>You have the ratios. Here’s what comes next.</p></div><ol><li><span>01</span><div><h3>Rinse & soak</h3><p>Rinse gently until the water is mostly clear. Drain, then soak for about 30 minutes. Soaking water counts toward the total cooking water.</p></div></li><li><span>02</span><div><h3>Cook & rest</h3><p>Cook according to your rice and equipment instructions. Rest with the lid on for about 15 minutes for even moisture.</p></div></li><li><span>03</span><div><h3>Season & fold</h3><p>Dissolve sugar and salt in rice vinegar. Fold into warm rice with slicing motions, without crushing the grains.</p></div></li><li><span>04</span><div><h3>Cool & roll</h3><p>Fan gently until comfortable to handle. Cover with a damp cloth to prevent drying, and use promptly.</p></div></li></ol></section>
-    <section id="faq" class="faq"><h2>Sushi rice calculator FAQs</h2><details><summary>What is the sushi rice-to-water ratio? <span>+</span></summary><p>This calculator uses 1.2 ml water per gram of dry rice: 100 g rice needs 120 ml water. Soaking water is included in that total. Water requirements vary by rice and cooker, so follow your rice packaging and equipment instructions first.</p></details><details><summary>Can I use ready-made sushi vinegar? <span>+</span></summary><p>Yes. The calculator assumes unseasoned rice vinegar with separate sugar and salt. If you use ready-made seasoned sushi vinegar, follow its label instead and avoid adding the calculated sugar and salt again.</p></details><details><summary>How much rice should I plan per person? <span>+</span></summary><p>Start with 125 g dry rice per adult for a main meal, or 75 g when serving other dishes. Adjust for appetite. If you know your roll or piece counts, Mix & match gives a more direct estimate.</p></details><details><summary>What counts as one roll? <span>+</span></summary><p>Hosomaki is one half-sheet nori roll, typically cut into 6 pieces. Uramaki is one half-sheet roll, typically cut into 8. Temaki, nigiri and gunkan are counted individually. Cutting a roll into more pieces does not change its rice quantity.</p></details><details><summary>Will my plan be saved? <span>+</span></summary><p>Your plan and checklist are saved in this browser. Copy, download or print the list to take it shopping. Changing the plan resets checked items so you can confirm the new amounts.</p></details></section>
-  </main><footer><a class="brand" href="./"><span class="brand-copy">How to make sushi:<small>Sushi Rice Calculator</small></span></a><p>Less guessing. More good sushi.</p><a href="#calculator">Back to the calculator ↑</a></footer><div id="toast" role="status" aria-live="polite"></div>
-  <noscript><p class="noscript-note">Enable JavaScript to adjust this calculator. The default plan above is for four adults: 500 g dry rice, 600 ml water, 100 ml rice vinegar, 60 g sugar and 15 g salt. Use the reference table to plan other portions without JavaScript.</p></noscript>
-  <script src="calculator.js" defer></script><script src="app.js" defer></script>
-</body></html>
+
+      <div class="panel results-panel" aria-live="polite">
+        <h3>Your amounts</h3>
+        <p class="result-context" id="result-context"></p>
+        <ul class="results">
+          <li><span>Dry rice</span><strong><span id="rice-value">0</span> g</strong></li>
+          <li><span>Cooking water</span><strong><span id="water-value">0</span> ml</strong></li>
+          <li><span>Rice vinegar</span><strong><span id="vinegar-value">0</span> ml</strong></li>
+          <li><span>Sugar</span><strong><span id="sugar-value">0</span> g</strong></li>
+          <li><span>Salt</span><strong><span id="salt-value">0</span> g</strong></li>
+        </ul>
+        <p class="cooked" id="cooked-value">Makes approximately 0 g cooked rice</p>
+        <button type="button" id="reset" class="btn-small">Reset plan</button>
+      </div>
+
+      <div class="panel shopping-panel">
+        <h3>Shopping list</h3>
+        <div id="shopping-items" class="shopping-items"></div>
+        <p class="list-progress" id="list-progress">0 / 0 ready</p>
+        <div class="list-actions">
+          <button type="button" id="copy">Copy list</button>
+          <button type="button" id="download">Download</button>
+          <button type="button" id="print">Print</button>
+        </div>
+        <p class="hint">Buy fillings separately from your recipes. Your plan and checklist are saved in this browser.</p>
+      </div>
+    </div>
+  </section>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <section class="wrap" id="portions">
+    <div class="section-head">
+      <h2>How much dry rice per sushi type</h2>
+      <p>The reference amounts behind the calculator. Roll sizes vary, so treat these as a starting point and follow your own recipes when they differ.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption>Dry rice and nori per sushi type</caption>
+        <thead>
+          <tr><th scope="col">Sushi type</th><th scope="col">Dry rice</th><th scope="col">Nori</th><th scope="col">Yield</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Hosomaki</th><td>36 g</td><td>1/2 sheet</td><td>6 pieces per roll</td></tr>
+          <tr><th scope="row">Uramaki</th><td>50 g</td><td>1/2 sheet</td><td>8 pieces per roll</td></tr>
+          <tr><th scope="row">Temaki</th><td>23 g</td><td>1/2 sheet</td><td>1 cone</td></tr>
+          <tr><th scope="row">Nigiri</th><td>8 g</td><td>none</td><td>1 piece</td></tr>
+          <tr><th scope="row">Gunkan</th><td>7 g</td><td>1/8 sheet</td><td>1 piece</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap guide" id="rice">
+    <div class="section-head">
+      <h2>Choosing the rice</h2>
+      <p>Sushi needs short-grain rice that clumps. The calculator works in dry weight, so weigh the rice before you rinse it.</p>
+    </div>
+    <div class="guide-grid">
+      <article class="card">
+        <h3>What to buy</h3>
+        <ul>
+          <li><strong>Short-grain japonica</strong> such as koshihikari, akitakomachi or calrose is the safest choice. The grains are plump and turn glossy and sticky after cooking.</li>
+          <li><strong>Look for the words</strong> sushi rice, short grain or medium grain on the bag. Japanese, Korean, Californian and Australian short-grain rice all work.</li>
+          <li><strong>Skip long-grain rice</strong> such as basmati, jasmine or parboiled rice. It stays separate and will not hold a roll together.</li>
+          <li><strong>Adjust for age.</strong> Very fresh rice can take a little less water; older bags that have dried out often need a spoonful extra.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Rinse and drain</h3>
+        <p>Put the weighed rice in a bowl, cover it with cool water, swirl with your fingers and pour the cloudy water away. Repeat three or four times, until the water is only slightly cloudy. Rinsing removes loose surface starch, which is what makes rice gluey.</p>
+        <p>Drain in a sieve for 15 minutes before cooking, so the water you measure is the water that actually cooks the rice. Do not soak sushi rice for hours: a 20 to 30 minute soak is plenty, and only if your bag recommends it.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap guide" id="ratio">
+    <div class="section-head">
+      <h2>The vinegar rice ratio</h2>
+      <p>Seasoned rice is called sushi rice or sumeshi. The calculator keeps one ratio for every batch, so the numbers always match the shopping list.</p>
+    </div>
+    <div class="guide-grid">
+      <article class="card">
+        <h3>Seasoning per 100 g dry rice</h3>
+        <ul class="ratio-list">
+          <li><span>Rice vinegar, unseasoned</span><strong>20 ml</strong></li>
+          <li><span>Sugar</span><strong>12 g</strong></li>
+          <li><span>Salt</span><strong>3 g</strong></li>
+          <li><span>Cooking water</span><strong>120 ml</strong></li>
+        </ul>
+        <p>That is about 2 parts vinegar to 1 part sugar by weight, with a little salt, and roughly 83 ml vinegar for every kilogram of cooked rice. Warm the vinegar, sugar and salt gently until the sugar dissolves, then let it cool.</p>
+      </article>
+      <article class="card">
+        <h3>How to season</h3>
+        <ol>
+          <li>Spread the hot cooked rice into a wide, shallow bowl or a tray.</li>
+          <li>Pour the seasoning over the rice paddle and fold it through with cutting strokes. Do not stir or press.</li>
+          <li>Fan the rice for a few minutes, until it is glossy, loose and close to body temperature.</li>
+          <li>Use it straight away, or cover it with a damp cloth for up to an hour.</li>
+        </ol>
+        <p>If you use ready-made sushi vinegar, follow the label and do not add extra sugar or salt. The calculator assumes unseasoned rice vinegar.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap guide" id="no-cooker">
+    <div class="section-head">
+      <h2>Cooking sushi rice without a rice cooker</h2>
+      <p>A heavy pot with a tight lid and a kitchen timer are all you need. Use the water weight from your plan.</p>
+    </div>
+    <div class="guide-grid">
+      <article class="card">
+        <h3>On the hob</h3>
+        <ol>
+          <li>Rinse and drain the rice, then put it in a heavy saucepan with a tight-fitting lid.</li>
+          <li>Add the water from your plan and bring it to a boil over a medium-high heat.</li>
+          <li>Stir once, cover, and turn the heat down as low as it will go. Cook for 12 to 15 minutes without lifting the lid.</li>
+          <li>Take the pan off the heat and rest it, still covered, for 10 minutes.</li>
+          <li>Open the lid, fluff the rice with a paddle, then season it.</li>
+        </ol>
+        <p>A heat diffuser or a folded tea towel under the lid helps a fierce hob stay gentle. If you smell scorching, move the pan rather than stirring.</p>
+      </article>
+      <article class="card">
+        <h3>In a microwave</h3>
+        <ol>
+          <li>Use a microwave-safe bowl that is at least twice the size of the rice.</li>
+          <li>Cover with a lid or a plate and cook at full power in 3 minute bursts.</li>
+          <li>Rest 5 minutes between bursts, then continue until the water is absorbed, about 10 to 12 minutes for 2 or 3 portions.</li>
+          <li>Stand covered for 10 minutes before seasoning.</li>
+        </ol>
+        <p>Microwave power varies a lot, so check a few grains at each rest. Small batches behave best; cook more than 3 portions on the hob instead.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap guide" id="fixes">
+    <div class="section-head">
+      <h2>Fixing mushy or undercooked rice</h2>
+      <p>Most problems come from the water amount, the lid or the heat. Work out which one went wrong, then rescue the batch.</p>
+    </div>
+    <div class="guide-grid">
+      <article class="card">
+        <h3>Too wet or too sticky</h3>
+        <ul>
+          <li><strong>Spread it out.</strong> Tip the hot rice onto a wide tray so the steam escapes instead of settling back into the grains.</li>
+          <li><strong>Cool it before handling.</strong> Season it lightly and fan it; sticky rice firms up as it cools.</li>
+          <li><strong>Change the dish.</strong> Mushy rice is hard to roll but fine for chirashi, donburi, onigiri or a tray bake. Press it firmly for onigiri.</li>
+          <li><strong>Next time, weigh the water.</strong> Cups and rice cookers measure differently; 120 ml water per 100 g dry rice is the ratio the calculator uses.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Crunchy or undercooked</h3>
+        <ul>
+          <li><strong>Add a splash.</strong> Sprinkle 2 to 3 tablespoons of water over the rice, cover tightly and cook on the lowest heat for 5 to 8 minutes.</li>
+          <li><strong>Rest again.</strong> Leave it covered off the heat for 10 minutes so the steam finishes the job.</li>
+          <li><strong>Microwave shortcut.</strong> Cover a bowl with a damp paper towel and heat in 2 minute bursts, stirring gently between them.</li>
+          <li><strong>Burnt base?</strong> Do not stir. Move the good rice to a clean bowl and leave the crust in the pan.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap guide" id="storage">
+    <div class="section-head">
+      <h2>Making it ahead and storing it</h2>
+      <p>Cooked rice cools fast and is a food-safety risk if it sits warm. Plan the timing around your guests rather than the other way round.</p>
+    </div>
+    <div class="guide-grid">
+      <article class="card">
+        <h3>Before the meal</h3>
+        <ul>
+          <li><strong>Weigh and rinse</strong> the rice up to an hour ahead and leave it draining in a sieve.</li>
+          <li><strong>Mix the seasoning</strong> in a jar up to a month ahead and keep it in the fridge. Shake it before use.</li>
+          <li><strong>Hold cooked rice</strong> at room temperature for no more than 2 hours, or keep it warm above 60 C if your equipment can do that.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Leftovers</h3>
+        <ul>
+          <li><strong>Chill quickly.</strong> Spread the rice in a shallow container and refrigerate it within 2 hours.</li>
+          <li><strong>Keep it short.</strong> Use refrigerated rice within 24 hours; the texture falls apart after that.</li>
+          <li><strong>Freeze portions.</strong> Wrap still-warm but not hot rice in cling film and freeze it for up to a month.</li>
+          <li><strong>Reheat thoroughly.</strong> Microwave or steam until piping hot all the way through, then eat it straight away.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="faq">
+    <div class="section-head">
+      <h2>Sushi rice questions</h2>
+      <p>Short answers to the questions that come up most when cooking sushi rice at home.</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>How much dry rice do I need per person for sushi?</summary>
+        <p>As a main meal, plan about 125 g dry rice per person; with other dishes, about 75 g. The calculator adjusts these numbers for a light or hungry appetite and for a 10% cushion.</p>
+      </details>
+      <details>
+        <summary>What is the ratio of vinegar to cooked sushi rice?</summary>
+        <p>The calculator seasons 100 g dry rice with 20 ml rice vinegar, 12 g sugar and 3 g salt. That is roughly 83 ml vinegar per kilogram of cooked rice, which suits most home sushi.</p>
+      </details>
+      <details>
+        <summary>Can I make sushi rice without a rice cooker?</summary>
+        <p>Yes. Use a heavy pot with a tight lid: boil the rinsed rice and water, turn the heat to low, cover and cook for 12 to 15 minutes, then rest off the heat for 10 minutes before seasoning. Small batches also work in a microwave.</p>
+      </details>
+      <details>
+        <summary>Why is my sushi rice mushy or undercooked?</summary>
+        <p>Mushy rice usually means too much water or too much stirring; spread it out to let the steam escape and use it for bowls or onigiri. Undercooked rice needs a splash of water, a tight lid and a few more minutes on low heat.</p>
+      </details>
+      <details>
+        <summary>How long can I keep sushi rice?</summary>
+        <p>Seasoned rice is best within 2 hours of cooking. Refrigerate leftovers within 2 hours in a shallow covered container and use them within 24 hours, or freeze portions for up to one month and reheat until steaming.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>how to make sushi - a free sushi rice calculator with cooking, troubleshooting and storage guides.</p>
+    <p>Amounts are estimates. Follow your rice packaging and local food-safety advice when they differ. <a href="sitemap.xml">Sitemap</a></p>
+  </div>
+</footer>
+</body>
+</html>
