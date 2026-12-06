@@ -1,0 +1,10 @@
+{
+  "name": "howtogetsushi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sushi rice calculator and sushi rice portion guide.",
+  "scripts": {
+    "start": "node preview.cjs",
+    "test": "node test-calculator.cjs && node test-seo.cjs"
+  }
+}
