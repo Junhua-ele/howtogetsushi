@@ -20,7 +20,16 @@ const faq=graph[3].mainEntity;assert.equal(faq.length,5);
 for(const q of faq){assert.ok(html.includes(q.name));assert.ok(html.includes(q.acceptedAnswer.text));}
 assert.match(html,/<table>/);for(const number of ['36 g','50 g','23 g','8 g','7 g'])assert.ok(html.includes('<td>'+number+'</td>'));
 const robots=fs.readFileSync('dist/robots.txt','utf8');assert.ok(robots.includes('Allow: /'));assert.ok(robots.includes('Sitemap: '+origin+'sitemap.xml'));assert.ok(!robots.includes('Disallow: /'));
-const sitemap=fs.readFileSync('dist/sitemap.xml','utf8');assert.ok(sitemap.includes('<loc>'+origin+'</loc>'));assert.equal((sitemap.match(/<loc>/g)||[]).length,1);
+const guideUrl='https://howtogetsushi.com/how-much-sushi-rice-per-person',guideLastmod='2026-10-19';
+const sitemap=fs.readFileSync('dist/sitemap.xml','utf8');assert.ok(sitemap.includes('<loc>'+origin+'</loc>'));assert.ok(sitemap.includes('<loc>'+guideUrl+'</loc>'));assert.equal((sitemap.match(/<loc>/g)||[]).length,2);
+assert.match(sitemap,/<loc>https:\/\/howtogetsushi\.com\/how-much-sushi-rice-per-person<\/loc>\s*<lastmod>2026-10-19<\/lastmod>/);
+const guideHtml=fs.readFileSync('dist/how-much-sushi-rice-per-person/index.html','utf8');
+assert.equal((guideHtml.match(/<h1[ >]/g)||[]).length,1);
+assert.match(guideHtml,/<h1[^>]*>How much sushi rice per person\?<\/h1>/);
+assert.match(guideHtml,/<title>[^<]*how much sushi rice per person[^<]*<\/title>/i);
+assert.ok(guideHtml.includes("rel='canonical' href='"+guideUrl+"'"));
+assert.ok(guideHtml.includes('240 g cooked'));
+assert.ok(guideHtml.includes("href='/#calculator'"));
 for(const file of ['social-preview.png','favicon-32.png','apple-touch-icon.png']){const buf=fs.readFileSync('dist/'+file);assert.equal(buf.subarray(1,4).toString(),'PNG');}
 const image=fs.readFileSync('dist/social-preview.png');assert.equal(image.readUInt32BE(16),1200);assert.equal(image.readUInt32BE(20),630);
 for(const m of html.matchAll(/(?:src|href)="([^"#]+)"/g)){const href=m[1];if(href.startsWith('https:')||href==='./')continue;assert.ok(fs.existsSync('dist/'+href.replace(/^\//,'')),href+' exists');}
