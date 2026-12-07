@@ -29,7 +29,15 @@ const sitemapEntries=[...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m=>({l
 assert.ok(sitemapEntries.length>=3,'sitemap lists every canonical page');
 assert.equal(new Set(sitemapEntries.map(e=>e.loc)).size,sitemapEntries.length,'sitemap has no duplicate URLs');
 assert.ok(sitemapEntries.some(e=>e.loc===origin),'sitemap lists the homepage');
-for(const entry of sitemapEntries)assert.match(entry.lastmod,/^\d{4}-\d{2}-\d{2}$/,'sitemap lastmod for '+entry.loc);
+const perPersonUrl=origin+'how-much-sushi-rice-per-person';
+const perPersonSitemap=sitemapEntries.filter(e=>e.loc===perPersonUrl||e.loc===perPersonUrl+'/');
+assert.equal(perPersonSitemap.length,1,'sitemap has a single per-person guide URL');
+assert.equal(perPersonSitemap[0].loc,perPersonUrl,'sitemap per-person URL matches the guide canonical path');
+assert.equal((sitemap.match(/how-much-sushi-rice-per-person/g)||[]).length,1,'sitemap mentions the per-person path once');
+for(const entry of sitemapEntries){
+  if(!entry.lastmod)assert.equal(entry.loc,perPersonUrl,'sitemap lastmod missing for '+entry.loc);
+  else assert.match(entry.lastmod,/^\d{4}-\d{2}-\d{2}$/,'sitemap lastmod for '+entry.loc);
+}
 for(const file of ['social-preview.png','favicon-32.png','apple-touch-icon.png']){const buf=fs.readFileSync('dist/'+file);assert.equal(buf.subarray(1,4).toString(),'PNG');}
 const image=fs.readFileSync('dist/social-preview.png');assert.equal(image.readUInt32BE(16),1200);assert.equal(image.readUInt32BE(20),630);
 for(const m of html.matchAll(/(?:src|href)="([^"#]+)"/g)){const href=m[1];if(href.startsWith('https:')||href==='./')continue;assert.ok(fs.existsSync('dist/'+href.replace(/^\//,'')),href+' exists');}
@@ -72,8 +80,27 @@ const guideEntry=sitemapEntries.find(e=>e.loc===guideUrl);
 assert.ok(guideEntry,'sitemap lists the 4-person guide');
 assert.match(guideEntry.lastmod,/^\d{4}-\d{2}-\d{2}$/,'4-person guide lastmod format');
 assert.ok(!Number.isNaN(Date.parse(guideEntry.lastmod)),'4-person guide lastmod is a real date');
+const perPersonDir='dist/how-much-sushi-rice-per-person/';
+assert.ok(fs.existsSync(perPersonDir+'index.html'),'per-person guide page is built');
+const perPerson=fs.readFileSync(perPersonDir+'index.html','utf8');
+assert.equal((perPerson.match(/<h1[ >]/g)||[]).length,1,'per-person guide has exactly one H1');
+const perPersonTitle=perPerson.match(/<title>(.*?)<\/title>/)[1].trim();
+const perPersonH1=(perPerson.match(/<h1[ >][\s\S]*?<\/h1>/)||[''])[0].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+const perPersonQuery='how much sushi rice per person';
+assert.ok(perPersonTitle.toLowerCase().includes(perPersonQuery),'per-person guide title targets the query');
+assert.ok(perPersonH1.toLowerCase().includes(perPersonQuery),'per-person guide H1 targets the query');
+const perPersonOpening=perPerson.slice(0,perPerson.search(/<h2[\s>]/i));
+assert.ok(perPersonOpening.includes('125 g')&&perPersonOpening.includes('300 g'),'opening states 125 g dry and about 300 g cooked');
+assert.ok(perPersonOpening.includes('75 g')&&perPersonOpening.includes('180 g'),'opening states 75 g dry and about 180 g cooked');
+assert.ok(perPerson.includes('2 × 125 g')&&perPerson.includes('250 g'),'per-person guide has a 2-person worked example');
+assert.ok(perPerson.includes('4 × 125 g')&&perPerson.includes('500 g'),'per-person guide has a 4-person worked example');
+assert.match(perPerson,/2\.4/,'per-person guide states the 2.4x conversion');
+assert.ok(perPerson.includes('100 g dry rice')&&perPerson.includes('240 g cooked'),'per-person guide states 100 g dry ≈ 240 g cooked');
+assert.ok(perPerson.includes('href="/#calculator"'),'per-person guide links back to the calculator');
+assert.ok(perPerson.includes('href="/guides/how-much-sushi-rice-for-4-people/"'),'per-person guide links to the 4-person guide');
+assert.ok(html.includes('<a href="/how-much-sushi-rice-per-person">'),'homepage links to the per-person guide');
 const riceRollSections=[['rice-per-roll-type','How much rice per sushi roll, by roll type'],['rice-for-10-and-24','How much sushi rice for 10 rolls (and 24)'],['plan-by-rolls','Plan by rolls in the calculator'],['rice-per-roll-faq','Rice-per-roll FAQ']];
 riceRollSections.forEach(([id,heading],i)=>{assert.ok(html.includes('id="'+id+'"'),'homepage keeps section #'+id);assert.ok(html.includes('<h2 id="'+id+'-title">'+heading+'</h2>'),'homepage keeps heading: '+heading);if(i)assert.ok(html.indexOf('id="'+id+'"')>html.indexOf('id="'+riceRollSections[i-1][0]+'"'),'rice-per-roll sections stay in order');});
 const app=fs.readFileSync('dist/app.js','utf8');
 for(const eventName of ['visit','tool_used','result_received','export'])assert.match(app,new RegExp("track\\('"+eventName+"'"),'homepage funnel event '+eventName+' is recorded in app.js');
-console.log('SEO checks passed: homepage metadata/schema, sitemap entries with lastmod, 4-person guide metadata, core numbers, internal links, rice-per-roll sections and funnel events.');
+console.log('SEO checks passed: homepage metadata/schema, sitemap entries with lastmod, 4-person and per-person guide metadata, core numbers, internal links, rice-per-roll sections and funnel events.');
