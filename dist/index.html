@@ -168,7 +168,7 @@
         <p class="result-footnote">Use unseasoned rice vinegar. For ready-made sushi vinegar, follow the label and avoid adding extra sugar or salt.</p>
       </aside>
     </section>
-    <section id="shopping" class="shopping-section"><div class="shopping-heading"><div class="section-top"><span class="step-number">03</span><h2>Your shopping list</h2></div><p>Check off what you have. Shop for what you need.</p><div class="list-actions"><button id="copy" class="primary-button">Copy list <span>↗</span></button><button id="download" class="outline-button">Download .txt</button><button id="print" class="outline-button">Print</button></div><span id="list-progress" class="list-progress">0 / 5 ready</span></div><div class="shopping-list"><div class="list-header"><span>Ingredient</span><span>Amount needed</span></div><div id="shopping-items"></div><p class="shopping-note">This list covers rice, seasoning and nori. Add fish, vegetables and fillings from your chosen recipes.</p></div></section>
+    <section id="shopping" class="shopping-section"><div class="shopping-heading"><div class="section-top"><span class="step-number">03</span><h2>Your shopping list</h2></div><p>Check off what you have. Shop for what you need.</p><div class="list-actions"><button id="copy" class="primary-button">Copy list <span>↗</span></button><button id="download" class="outline-button">Download .txt</button><button id="print" class="outline-button">Print</button></div><aside id="paid-export-offer" class="paid-export-offer" data-price-source="site-plan-contract"><p class="paid-export-offer-label">paid export offer</p><p>The price is read only from the site plan contract. That contract is absent, so this offer omits the price.</p></aside><span id="list-progress" class="list-progress">0 / 5 ready</span></div><div class="shopping-list"><div class="list-header"><span>Ingredient</span><span>Amount needed</span></div><div id="shopping-items"></div><p class="shopping-note">This list covers rice, seasoning and nori. Add fish, vegetables and fillings from your chosen recipes.</p></div></section>
     <section id="rice-quick-answers" class="rice-reference" aria-labelledby="rice-quick-answers-title">
       <p class="eyebrow">QUICK ANSWERS</p>
       <h2 id="rice-quick-answers-title">How much sushi rice per person?</h2>
@@ -200,6 +200,44 @@
         <tr><th scope="row">Gunkan</th><td>1 piece</td><td>7 g</td></tr>
       </tbody></table></div>
       <p class="reference-note">These are planning estimates, not fixed serving sizes. This calculator assumes about 2.4 times the dry weight after cooking. Roll size, rice variety and cooking method affect the result. See <a href="#guide">how to make sushi rice</a> for the preparation steps.</p>
+    </section>
+    <section id="rice-per-roll-type" class="rice-reference" aria-labelledby="rice-per-roll-type-title">
+      <p class="eyebrow">RICE PER ROLL</p>
+      <h2 id="rice-per-roll-type-title">How much rice per sushi roll, by roll type</h2>
+      <p>How much rice per sushi roll depends on the roll. Plan dry sushi rice by type, then cook it. These are the same planning grams as the portion table above.</p>
+      <ul>
+        <li><strong>Hosomaki (thin roll):</strong> 36 g dry rice for one half-sheet roll.</li>
+        <li><strong>Uramaki (inside-out roll):</strong> 50 g dry rice for one half-sheet roll.</li>
+        <li><strong>Temaki (hand roll):</strong> 23 g dry rice for one hand roll.</li>
+        <li><strong>Nigiri:</strong> 8 g dry rice for one piece.</li>
+        <li><strong>Gunkan:</strong> 7 g dry rice for one piece.</li>
+      </ul>
+      <p class="reference-note">Cutting a roll into more pieces does not change its rice quantity. Cooked rice is about 2.4 times the dry weight.</p>
+    </section>
+    <section id="rice-for-10-and-24" class="rice-reference" aria-labelledby="rice-for-10-and-24-title">
+      <p class="eyebrow">10 ROLLS AND 24 ROLLS</p>
+      <h2 id="rice-for-10-and-24-title">How much sushi rice for 10 rolls (and 24)</h2>
+      <p>How much sushi rice for 10 rolls, and how much sushi rice for 24 rolls, is the per-roll dry weight times the roll count. Shop by dry weight.</p>
+      <div class="table-scroll"><table><caption>Dry sushi rice for 10 rolls and 24 rolls</caption><thead><tr><th scope="col">Roll type</th><th scope="col">How much sushi rice for 10 rolls</th><th scope="col">How much sushi rice for 24 rolls</th></tr></thead><tbody>
+        <tr><th scope="row">Hosomaki</th><td>10 × 36 g = 360 g dry rice</td><td>24 × 36 g = 864 g dry rice</td></tr>
+        <tr><th scope="row">Uramaki</th><td>10 × 50 g = 500 g dry rice</td><td>24 × 50 g = 1,200 g dry rice</td></tr>
+        <tr><th scope="row">Temaki</th><td>10 × 23 g = 230 g dry rice</td><td>24 × 23 g = 552 g dry rice</td></tr>
+      </tbody></table></div>
+      <p class="reference-note">A mixed platter is not one of these rows. Add each type in the calculator instead of using a single 10-roll or 24-roll total.</p>
+    </section>
+    <section id="plan-by-rolls" class="rice-reference" aria-labelledby="plan-by-rolls-title">
+      <p class="eyebrow">USE THE CALCULATOR</p>
+      <h2 id="plan-by-rolls-title">Plan by rolls in the calculator</h2>
+      <p>Open the <a href="#calculator">sushi rice calculator</a>, choose <a href="#mix-tab">Mix &amp; match</a>, and enter hosomaki, uramaki, temaki, nigiri, and gunkan counts. The rice plan updates when you have a result: dry rice, cooked rice, water, seasoning, and nori.</p>
+      <p>Then export the shopping list. Copy, download, or print it from Your shopping list. The calculator stays available to plan by rolls. At export, show the paid offer. Its price is sourced from the site plan contract. Do not hardcode that price in the page, the button label, or schema.</p>
+      <p class="reference-note"><a href="#mix-tab">Plan by rolls in the calculator</a></p>
+    </section>
+    <section id="rice-per-roll-faq" class="faq" aria-labelledby="rice-per-roll-faq-title">
+      <h2 id="rice-per-roll-faq-title">Rice-per-roll FAQ</h2>
+      <details><summary>How much rice per sushi roll? <span>+</span></summary><p>It depends on the roll. One hosomaki uses 36 g dry rice, one uramaki uses 50 g, and one temaki uses 23 g. Nigiri is 8 g per piece and gunkan is 7 g per piece. Cooked rice is about 2.4 times the dry weight.</p></details>
+      <details><summary>How much sushi rice for 10 rolls? <span>+</span></summary><p>Ten hosomaki need 360 g dry rice (10 × 36 g). Ten uramaki need 500 g dry rice (10 × 50 g). Ten temaki need 230 g dry rice (10 × 23 g). Mix types in the calculator if the platter is not all one roll.</p></details>
+      <details><summary>How much sushi rice for 24 rolls? <span>+</span></summary><p>Twenty-four hosomaki need 864 g dry rice (24 × 36 g). Twenty-four uramaki need 1,200 g dry rice (24 × 50 g). Twenty-four temaki need 552 g dry rice (24 × 23 g). These totals use the same per-roll grams as the portion table.</p></details>
+      <details><summary>Where do I plan a mixed roll count? <span>+</span></summary><p>Use Plan by rolls in the calculator. Choose Mix &amp; match, enter each roll or piece count, read the result, then export the shopping list. The paid export offer price is sourced from the site plan contract and is not hardcoded on this page.</p></details>
     </section>
     <section id="guide" class="guide"><div class="guide-intro"><p class="eyebrow">A LITTLE KNOW-HOW</p><h2>How to make<br>sushi rice.</h2><p>You have the ratios. Here’s what comes next.</p></div><ol><li><span>01</span><div><h3>Rinse & soak</h3><p>Rinse gently until the water is mostly clear. Drain, then soak for about 30 minutes. Soaking water counts toward the total cooking water.</p></div></li><li><span>02</span><div><h3>Cook & rest</h3><p>Cook according to your rice and equipment instructions. Rest with the lid on for about 15 minutes for even moisture.</p></div></li><li><span>03</span><div><h3>Season & fold</h3><p>Dissolve sugar and salt in rice vinegar. Fold into warm rice with slicing motions, without crushing the grains.</p></div></li><li><span>04</span><div><h3>Cool & roll</h3><p>Fan gently until comfortable to handle. Cover with a damp cloth to prevent drying, and use promptly.</p></div></li></ol></section>
     <section id="faq" class="faq"><h2>Sushi rice calculator FAQs</h2><details><summary>What is the sushi rice-to-water ratio? <span>+</span></summary><p>This calculator uses 1.2 ml water per gram of dry rice: 100 g rice needs 120 ml water. Soaking water is included in that total. Water requirements vary by rice and cooker, so follow your rice packaging and equipment instructions first.</p></details><details><summary>Can I use ready-made sushi vinegar? <span>+</span></summary><p>Yes. The calculator assumes unseasoned rice vinegar with separate sugar and salt. If you use ready-made seasoned sushi vinegar, follow its label instead and avoid adding the calculated sugar and salt again.</p></details><details><summary>How much rice should I plan per person? <span>+</span></summary><p>Start with 125 g dry rice per adult for a main meal, or 75 g when serving other dishes. Adjust for appetite. If you know your roll or piece counts, Mix & match gives a more direct estimate.</p></details><details><summary>What counts as one roll? <span>+</span></summary><p>Hosomaki is one half-sheet nori roll, typically cut into 6 pieces. Uramaki is one half-sheet roll, typically cut into 8. Temaki, nigiri and gunkan are counted individually. Cutting a roll into more pieces does not change its rice quantity.</p></details><details><summary>Will my plan be saved? <span>+</span></summary><p>Your plan and checklist are saved in this browser. Copy, download or print the list to take it shopping. Changing the plan resets checked items so you can confirm the new amounts.</p></details></section>
