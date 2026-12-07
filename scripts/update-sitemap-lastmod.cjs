@@ -1,9 +1,13 @@
 'use strict';
 
-// Stamps the 4-person sushi rice guide entry in dist/sitemap.xml with the
-// current build/deployment date. Every other URL and lastmod is preserved
-// exactly as written, so the script is safe to run on every build: the same
-// date in produces the same file out.
+// Stamps sushi rice guide entries in dist/sitemap.xml with the current
+// build/deployment date:
+//   /how-much-sushi-rice-per-person
+//   /guides/how-much-sushi-rice-for-4-people/
+// Every other URL and lastmod is preserved exactly as written, so the script
+// is safe to run on every build: the same date in produces the same file out.
+// Guide lastmod values are not hardcoded; this script writes them at build time.
+// Each stamped URL is updated in place and is never appended a second time.
 //
 // The build date comes from BUILD_DATE (YYYY-MM-DD), then SOURCE_DATE_EPOCH
 // (seconds), then the current UTC date.
@@ -14,8 +18,14 @@ const path = require('node:path');
 const SITEMAP = path.join(__dirname, '..', 'dist', 'sitemap.xml');
 const ORIGIN = 'https://howtogetsushi.com';
 const HOME_URL = ORIGIN + '/';
+const PER_PERSON_PATH = '/how-much-sushi-rice-per-person';
+const PER_PERSON_URL = ORIGIN + PER_PERSON_PATH;
 const GUIDE_PATH = '/guides/how-much-sushi-rice-for-4-people/';
 const GUIDE_URL = ORIGIN + GUIDE_PATH;
+const STAMPED_GUIDES = [
+  { path: PER_PERSON_PATH, url: PER_PERSON_URL },
+  { path: GUIDE_PATH, url: GUIDE_URL }
+];
 
 function buildDate(env) {
   const explicit = String(env.BUILD_DATE || '').trim();
@@ -67,16 +77,16 @@ function main() {
   const xml = fs.readFileSync(SITEMAP, 'utf8');
   const entries = parseEntries(xml);
   const date = buildDate(process.env);
-  const guide = entries.find((entry) => entry.loc === GUIDE_URL);
-  if (guide) guide.lastmod = date;
-  else entries.push({ loc: GUIDE_URL, lastmod: date });
-  const next = render(entries);
-  if (next === xml) {
-    console.log('sitemap.xml already current: ' + GUIDE_PATH + ' lastmod ' + date);
-    return;
+  for (const guide of STAMPED_GUIDES) {
+    const entry = entries.find((item) => item.loc === guide.url);
+    if (entry) entry.lastmod = date;
+    else entries.push({ loc: guide.url, lastmod: date });
   }
-  fs.writeFileSync(SITEMAP, next);
-  console.log('sitemap.xml updated: ' + GUIDE_PATH + ' lastmod ' + date);
+  const next = render(entries);
+  const verb = next === xml ? 'already current' : 'updated';
+  if (next !== xml) fs.writeFileSync(SITEMAP, next);
+  console.log('sitemap.xml ' + verb + ': ' + GUIDE_PATH + ' lastmod ' + date);
+  console.log('sitemap.xml ' + verb + ': ' + PER_PERSON_PATH + ' lastmod ' + date);
 }
 
 main();
