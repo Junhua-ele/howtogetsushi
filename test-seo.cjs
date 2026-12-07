@@ -8,6 +8,10 @@ assert.match(html,/<html lang="en">/);
 assert.match(html,/<meta name="robots" content="index, follow, max-image-preview:large">/);
 assert.ok(!/noindex|nofollow|codex-preview/.test(html));
 const title=html.match(/<title>(.*?)<\/title>/)[1],description=html.match(/name="description" content="([^"]+)"/)[1];
+// The homepage copy is pinned: the title must answer the per-person query and the
+// description must state the plan plus the copy/print/download actions.
+assert.equal(title,'How much sushi rice per person? Sushi Rice Calculator','homepage title answers the per-person query');
+assert.equal(description,'Plan dry rice, water, vinegar and nori by guests or by rolls, then copy, print or download your shopping list. Free sushi rice calculator.','homepage description states the plan and the list actions');
 assert.ok(title.length<65);assert.ok(description.length>=100&&description.length<=165);
 for(const prop of ['og:title','og:description','og:url','og:image','og:image:alt','og:image:width','og:image:height'])assert.ok(html.includes('property="'+prop+'"'));
 assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
