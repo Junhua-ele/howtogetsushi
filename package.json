@@ -4,6 +4,8 @@
   "private": true,
   "description": "Sushi rice calculator and sushi rice portion guide.",
   "scripts": {
+    "build": "node scripts/update-sitemap-lastmod.cjs",
+    "pretest": "node scripts/update-sitemap-lastmod.cjs",
     "start": "node preview.cjs",
     "test": "node test-calculator.cjs && node test-seo.cjs"
   }
