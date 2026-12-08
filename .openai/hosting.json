@@ -2,5 +2,8 @@
   "project_id": "appgprj_6acf43b3a6308191a03a935e3abe51b4",
   "static": {
     "directory": "dist"
+  },
+  "csp": {
+    "production": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://plausible.shipsolo.io; connect-src 'self' https://*.google-analytics.com https://*.clarity.ms https://plausible.shipsolo.io; img-src 'self' data: https://*.google-analytics.com https://*.clarity.ms"
   }
 }
