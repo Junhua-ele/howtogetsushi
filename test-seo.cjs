@@ -110,4 +110,46 @@ const analyticsLoader='<script src="/analytics.js" defer></script>';
 assert.ok(html.includes(analyticsLoader),'homepage includes the shared analytics loader');
 assert.ok(guide.includes(analyticsLoader),'4-person guide includes the shared analytics loader');
 assert.ok(perPerson.includes(analyticsLoader),'per-person guide includes the shared analytics loader');
-console.log('SEO checks passed: homepage metadata/schema, sitemap entries with lastmod, 4-person and per-person guide metadata, core numbers, internal links, rice-per-roll sections, funnel events, and analyticsTags loader.');
+const answerCopy='Per person: 125 g dry rice (about 300 g cooked). 4 people: 500 g dry rice (about 1,200 g cooked). 10 thin rolls (hosomaki): 360 g dry rice. 10 inside-out rolls (uramaki): 500 g dry rice.';
+assert.equal((html.split(answerCopy).length-1),1,'homepage has one answer line for per person, 4 people, 10 thin rolls and 10 inside-out rolls');
+assert.ok(html.indexOf(answerCopy)<html.indexOf('id="calculator"'),'answer line sits above the calculator');
+const fourPersonContrast='4-person main meal: 500 g raw rice → 1,200 g cooked rice → 100 ml vinegar, 60 g sugar, 15 g salt, and 600 ml water.';
+assert.equal((html.split(fourPersonContrast).length-1),1,'homepage has a single 4-person seasoning contrast matching the calculator default main meal');
+function tablesIn(doc){
+  const found=[];
+  const open='<table';
+  const close='</table>';
+  let from=0;
+  while(from<doc.length){
+    const start=doc.toLowerCase().indexOf(open,from);
+    if(start<0)break;
+    const end=doc.toLowerCase().indexOf(close,start);
+    assert.ok(end>start,'table markup is closed');
+    found.push(doc.slice(start,end+close.length));
+    from=end+close.length;
+  }
+  return found;
+}
+const tables=tablesIn(html);
+const portionTables=tables.filter(t=>t.includes('Per person, main meal')&&t.includes('4 people, main meal')&&t.includes('10 thin rolls'));
+assert.equal(portionTables.length,1,'homepage keeps a single portion table and does not repeat those guest counts in a second comparison table');
+for(const cell of ['<td>125 g</td>','<td>about 300 g</td>','<td>500 g</td>','<td>about 1,200 g</td>','<td>360 g</td>','<td>about 864 g</td>'])assert.ok(portionTables[0].includes(cell),'portion table includes '+cell);
+assert.equal(tables.filter(t=>t.includes('100 ml')&&t.includes('60 g')&&t.includes('15 g')&&t.includes('600 ml')).length,0,'4-person seasoning contrast is not repeated as a second table');
+const guideStart=html.indexOf('id="guide"');
+const guideEnd=html.indexOf('id="faq"');
+assert.ok(guideStart>=0&&guideEnd>guideStart,'homepage keeps the compact guide section');
+const guideSection=html.slice(guideStart,guideEnd);
+assert.equal((guideSection.split('Wash, cook, season, cool, and roll.').length-1),1,'homepage keeps one compact wash, cook, season, cool, and roll method');
+assert.equal((guideSection.match(/<li[ >]/g)||[]).length,0,'method is one compact line, not a step list');
+assert.ok(html.includes('<a href="/#calculator">Plan your sushi night</a>'),'page end Plan your sushi night links back to the homepage calculator');
+assert.ok(html.lastIndexOf('<a href="/#calculator">Plan your sushi night</a>')>guideEnd,'Plan your sushi night link is at the page end');
+for(const [doc,label] of [[html,'homepage'],[guide,'4-person guide'],[perPerson,'per-person guide']]){
+  for(const m of doc.matchAll(/href="([^"]+)"/g)){
+    const href=m[1];
+    if(href.toLowerCase().indexOf('calculator')<0&&href.toLowerCase().indexOf('how-much-sushi-rice')<0&&href.indexOf('/guides/')<0)continue;
+    assert.ok(href.toLowerCase().indexOf('github.com')<0,label+' guide/calculator link is an on-site path, not a GitHub file URL: '+href);
+  }
+}
+assert.ok(html.includes('id="rice-per-roll-type"')&&html.includes('id="rice-for-10-and-24"')&&html.includes('id="plan-by-rolls"')&&html.includes('id="rice-per-roll-faq"'),'homepage keeps the roll-based rice sections');
+assert.ok(html.includes('<script src="/analytics.js" defer></script>'),'homepage keeps the analytics include');
+console.log('SEO checks passed: homepage metadata/schema, sitemap entries with lastmod, 4-person and per-person guide metadata, core numbers, internal links, answer-first copy, single portion table, compact method, Plan your sushi night, on-site guide/calculator links, rice-per-roll sections, funnel events, and analyticsTags loader.');
