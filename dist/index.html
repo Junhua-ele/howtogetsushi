@@ -145,7 +145,7 @@
   <header class="site-header"><a class="brand" href="./" aria-label="How to make sushi: Sushi Rice Calculator home"><span class="brand-mark" aria-hidden="true"><i></i></span><span class="brand-copy">How to make sushi:<small>Sushi Rice Calculator</small></span></a><nav aria-label="Main navigation"><a href="#calculator" class="active">Sushi rice calculator</a><a href="#guide">Rice-making guide <span>↗</span></a><a href="#faq">FAQs</a></nav></header>
   <main>
     <section class="intro"><div><p class="eyebrow">THE SUSHI KITCHEN / 01</p><h1>Sushi rice calculator<span>.</span></h1><p class="intro-copy">How much sushi rice per person? Plan dry rice, water and seasoning by guests or mixed sushi types, then take your shopping list with you. <a href="/how-much-sushi-rice-per-person">How much sushi rice per person</a>.</p></div><div class="rice-art" aria-hidden="true"><svg viewBox="0 0 180 130"><ellipse cx="87" cy="114" rx="64" ry="8" fill="#dfdace"/><path d="M24 64h126c-4 32-27 51-63 51S30 96 24 64" fill="#e5a976"/><path d="M24 64h126c-3 11-13 17-63 17S28 75 24 64" fill="#c98e62"/><ellipse cx="87" cy="62" rx="63" ry="20" fill="#fffdf7"/><g fill="#dedbd0"><ellipse cx="49" cy="59" rx="6" ry="2" transform="rotate(-20 49 59)"/><ellipse cx="77" cy="54" rx="6" ry="2"/><ellipse cx="108" cy="62" rx="6" ry="2" transform="rotate(25 108 62)"/><ellipse cx="66" cy="66" rx="5" ry="2"/><ellipse cx="92" cy="70" rx="5" ry="2"/><ellipse cx="124" cy="56" rx="5" ry="2"/></g><path d="M54 40c-12-12 10-17 0-29M82 35c-12-12 10-17 0-29M110 40c-12-12 10-17 0-29" fill="none" stroke="#d4cbb9" stroke-width="2" stroke-linecap="round"/><path d="m125 29 38-19m-35 26 38-19" stroke="#655740" stroke-width="4" stroke-linecap="round"/></svg><span>Less waste. More sushi.</span></div></section>
-    <p id="answer-first" class="answer-first">Per person: 125 g dry rice (300 g cooked). 4 people: 500 g dry rice (1,200 g cooked). 10 thin rolls (hosomaki): 360 g dry rice (864 g cooked). 10 inside-out rolls (uramaki): 500 g dry rice (1,200 g cooked).</p>
+    <p id="answer-first" class="answer-first">Per person: 125 g dry rice (about 300 g cooked). 4 people: 500 g dry rice (about 1,200 g cooked). 10 thin rolls (hosomaki): 360 g dry rice. 10 inside-out rolls (uramaki): 500 g dry rice.</p>
     <section id="calculator" class="workspace" aria-label="Sushi rice calculator">
       <div class="planner">
         <div class="section-top"><span class="step-number">01</span><h2>Plan your sushi night</h2><button id="reset" class="text-button">Reset ↺</button></div>
@@ -171,17 +171,59 @@
     </section>
     <section id="shopping" class="shopping-section"><div class="shopping-heading"><div class="section-top"><span class="step-number">03</span><h2>Your shopping list</h2></div><p>Check off what you have. Shop for what you need.</p><div class="list-actions"><button id="copy" class="primary-button">Copy list <span>↗</span></button><button id="download" class="outline-button">Download .txt</button><button id="print" class="outline-button">Print</button></div><aside id="paid-export-offer" class="paid-export-offer" data-price-source="site-plan-contract"><p class="paid-export-offer-label">paid export offer</p><p>The price is read only from the site plan contract. That contract is absent, so this offer omits the price.</p></aside><span id="list-progress" class="list-progress">0 / 5 ready</span></div><div class="shopping-list"><div class="list-header"><span>Ingredient</span><span>Amount needed</span></div><div id="shopping-items"></div><p class="shopping-note">This list covers rice, seasoning and nori. Add fish, vegetables and fillings from your chosen recipes.</p></div></section>
     <section class="rice-reference four-person-contrast" aria-label="4-person raw, cooked, and seasoned rice">
-      <p id="portion-contrast" class="portion-contrast">4 people: 500 g raw rice → 1,200 g cooked rice → seasoned rice with 100 ml rice vinegar, 60 g sugar, and 15 g salt (600 ml cooking water).</p>
+      <p id="portion-contrast" class="portion-contrast">4-person main meal: 500 g raw rice → 1,200 g cooked rice → 100 ml vinegar, 60 g sugar, 15 g salt, and 600 ml water.</p>
     </section>
-    <section id="guide" class="guide guide-compact"><div class="guide-intro"><p class="eyebrow">A LITTLE KNOW-HOW</p><h2>How to make<br>sushi rice.</h2><p>You have the ratios. Here’s what comes next.</p></div><p class="method-line">Wash, cook, season, cool, and roll.</p></section>
+    <section id="guide" class="guide guide-compact"><div class="guide-intro"><p class="eyebrow">A LITTLE KNOW-HOW</p><h2>How to make<br>sushi rice.</h2><p>You have the ratios. Here’s what comes next.</p></div><p class="method-line">Wash, cook, season, cool, and roll.</p><p class="method-links"><a href="#rice-selection">Choose rice</a> · <a href="#vinegar-rice-ratio">Vinegar ratio</a> · <a href="#cook-without-rice-cooker">Cook without a rice cooker</a> · <a href="#fix-mushy-rice">Fix mushy or undercooked rice</a> · <a href="#make-ahead-storage">Make ahead and storage</a></p></section>
+    <section id="rice-selection" class="sushi-howto" aria-labelledby="rice-selection-title">
+      <p class="eyebrow">CHOOSE THE RICE</p>
+      <h2 id="rice-selection-title">How to choose sushi rice</h2>
+      <p>Buy short-grain Japanese rice, usually labeled sushi rice. That is the rice the calculator plans by dry weight. A medium-grain such as Calrose can stand in, but it is a little less sticky.</p>
+      <p>Skip long-grain, jasmine, basmati, brown, and instant rice for classic rolls. They stay separate or cook to a different texture, so the gram weights will not roll into the same pieces.</p>
+      <p>Rinse until the water runs mostly clear, not until the grains are polished bare. A little surface starch is what helps the rice hold. Shop the dry grams from <a href="#calculator">your rice plan</a>, not a cooked-weight guess.</p>
+      <p class="howto-note">Worked amounts for 2 people, 4 people, and rolls are in the <a href="/how-much-sushi-rice-per-person">how much sushi rice per person guide</a>.</p>
+    </section>
+    <section id="vinegar-rice-ratio" class="sushi-howto" aria-labelledby="vinegar-rice-ratio-title">
+      <p class="eyebrow">SUSHI-ZU</p>
+      <h2 id="vinegar-rice-ratio-title">Sushi rice vinegar ratio</h2>
+      <p>For every 100 g of dry rice, use 20 ml unseasoned rice vinegar, 12 g sugar, and 3 g salt. That is the <a href="#calculator">calculator</a> ratio, not a second one. At 500 g dry rice, the 4-guest main-meal default, that is 100 ml vinegar, 60 g sugar, and 15 g salt.</p>
+      <p>Warm the vinegar only until the sugar and salt dissolve. Fold it into the rice while the rice is still warm, then fan the surface so it shines without turning gummy. Do not boil the vinegar into the cooking pot.</p>
+      <p>Ready-made seasoned sushi vinegar already includes sugar and salt. Follow the bottle, and do not add the sugar and salt from the plan again. The <a href="#faq">sushi rice calculator FAQs</a> say the same thing.</p>
+    </section>
+    <section id="cook-without-rice-cooker" class="sushi-howto" aria-labelledby="cook-without-rice-cooker-title">
+      <p class="eyebrow">NO RICE COOKER</p>
+      <h2 id="cook-without-rice-cooker-title">How to cook sushi rice without a rice cooker</h2>
+      <p>A heavy pot with a tight lid is enough. Use the same water line as the <a href="#calculator">calculator</a>: 1.2 ml per gram of dry rice, and count the soak in that total. 100 g dry rice needs 120 ml water. Do not add a second measure after soaking.</p>
+      <h3>Rinse and soak</h3>
+      <p>Rinse the rice, drain it, then soak it in the measured water for 20 to 30 minutes. Short-grain rice needs that soak to cook through at this ratio.</p>
+      <h3>Simmer, rest, then season</h3>
+      <p>Bring the pot to a boil over medium heat. Cover it, drop to the lowest simmer, and cook for 12 to 15 minutes. Do not lift the lid. Turn the heat off and rest, still covered, for 10 minutes. Fluff, then fold in the vinegar while the rice is warm.</p>
+      <p class="howto-note">If the bag gives a different water line, follow the bag. Absorption changes with the rice and the pot. The calculator is the shopping plan, not a second cooker.</p>
+    </section>
+    <section id="fix-mushy-rice" class="sushi-howto" aria-labelledby="fix-mushy-rice-title">
+      <p class="eyebrow">RESCUE A BATCH</p>
+      <h2 id="fix-mushy-rice-title">How to fix mushy or undercooked sushi rice</h2>
+      <h3>Too wet, gluey, or mushy</h3>
+      <p>Spread the rice in a wide tray and fan it so steam can leave. Do not stir hard, and do not add more vinegar to dry it out. That only makes it wetter and sharper. A badly gluey batch will not hold a roll; serve it as a rice bowl. Next time, shorten the soak or use a little less water than the plan.</p>
+      <h3>Undercooked or chalky in the center</h3>
+      <p>Sprinkle a spoon or two of hot water over the rice, cover the pot, and steam on the lowest heat for 3 to 5 minutes. Rest it covered again. Do not boil it uncovered. A hard center usually means the lid was lifted early or the heat was too high.</p>
+      <h3>Firm after it cools, or over-seasoned</h3>
+      <p>Cover the rice with a damp cloth for a few minutes so the surface softens. If you added too much vinegar, sugar, or salt, you cannot pull it back out. Fold in a little plain cooked rice if you have it, or season the next batch more lightly.</p>
+    </section>
+    <section id="make-ahead-storage" class="sushi-howto" aria-labelledby="make-ahead-storage-title">
+      <p class="eyebrow">AHEAD OF TIME</p>
+      <h2 id="make-ahead-storage-title">Make-ahead sushi rice and storage</h2>
+      <p>Cook and season sushi rice the day you roll it. While you prepare fillings, keep the rice covered with a damp cloth at cool room temperature so the surface does not dry or crust. A few hours for assembly is the window. Do not leave it out overnight.</p>
+      <p>Refrigerate anything you will not use in that window, in a covered container, and eat it within a day. Cold rice firms up. Before you shape leftovers, let them sit covered until they are closer to room temperature, or warm them briefly under a damp towel. Freezing seasoned rice is a last resort; the texture suffers and it will not roll like a fresh batch.</p>
+      <p class="howto-note">The shopping list is for this cook, not a multi-day batch. When the guest count changes, go back to the <a href="#calculator">sushi rice calculator</a> and export a new list.</p>
+    </section>
     <section id="rice-quick-answers" class="rice-reference" aria-labelledby="rice-quick-answers-title">
       <p class="eyebrow">QUICK ANSWERS</p>
       <h2 id="rice-quick-answers-title">How much sushi rice per person?</h2>
       <div class="table-scroll"><table><caption>Sushi rice portions</caption><thead><tr><th scope="col">Serving</th><th scope="col">Dry rice</th><th scope="col">Cooked rice</th></tr></thead><tbody>
-        <tr><th scope="row">Per person, main meal</th><td id="portion-person-dry">125 g</td><td id="portion-person-cooked">300 g</td></tr>
-        <tr><th scope="row">4 people, main meal</th><td id="portion-four-dry">500 g</td><td id="portion-four-cooked">1,200 g</td></tr>
-        <tr><th scope="row">10 thin rolls (hosomaki)</th><td id="portion-thin-dry">360 g</td><td id="portion-thin-cooked">864 g</td></tr>
-        <tr><th scope="row">10 inside-out rolls (uramaki)</th><td id="portion-inside-dry">500 g</td><td id="portion-inside-cooked">1,200 g</td></tr>
+        <tr><th scope="row">Per person, main meal</th><td>125 g</td><td>about 300 g</td></tr>
+        <tr><th scope="row">4 people, main meal</th><td>500 g</td><td>about 1,200 g</td></tr>
+        <tr><th scope="row">10 thin rolls (hosomaki)</th><td>360 g</td><td>about 864 g</td></tr>
+        <tr><th scope="row">10 inside-out rolls (uramaki)</th><td>500 g</td><td>about 1,200 g</td></tr>
       </tbody></table></div>
       <p class="reference-note">These figures match the <a href="/#calculator">sushi rice calculator</a> above. For dry and cooked tables with the 2-person and 4-person worked calculations, read the <a href="/how-much-sushi-rice-per-person">how much sushi rice per person guide</a>.</p>
       <p class="reference-note">Planning a mixed platter? The <a href="/sushi-rice-per-roll/">rice per roll for hosomaki, uramaki, temaki and nigiri</a> page lists the dry grams for each sushi type.</p>
@@ -205,13 +247,11 @@
       <p class="eyebrow">RICE PER ROLL</p>
       <h2 id="rice-per-roll-type-title">How much rice per sushi roll, by roll type</h2>
       <p>How much rice per sushi roll depends on the roll. Plan dry sushi rice by type, then cook it. These are the same planning grams as the portion table above.</p>
-      <ul>
-        <li><strong>Hosomaki (thin roll):</strong> 36 g dry rice for one half-sheet roll.</li>
-        <li><strong>Uramaki (inside-out roll):</strong> 50 g dry rice for one half-sheet roll.</li>
-        <li><strong>Temaki (hand roll):</strong> 23 g dry rice for one hand roll.</li>
-        <li><strong>Nigiri:</strong> 8 g dry rice for one piece.</li>
-        <li><strong>Gunkan:</strong> 7 g dry rice for one piece.</li>
-      </ul>
+      <p class="roll-line"><strong>Hosomaki (thin roll):</strong> 36 g dry rice for one half-sheet roll.</p>
+      <p class="roll-line"><strong>Uramaki (inside-out roll):</strong> 50 g dry rice for one half-sheet roll.</p>
+      <p class="roll-line"><strong>Temaki (hand roll):</strong> 23 g dry rice for one hand roll.</p>
+      <p class="roll-line"><strong>Nigiri:</strong> 8 g dry rice for one piece.</p>
+      <p class="roll-line"><strong>Gunkan:</strong> 7 g dry rice for one piece.</p>
       <p class="reference-note">Cutting a roll into more pieces does not change its rice quantity. Cooked rice is about 2.4 times the dry weight.</p>
     </section>
     <section id="rice-for-10-and-24" class="rice-reference" aria-labelledby="rice-for-10-and-24-title">
