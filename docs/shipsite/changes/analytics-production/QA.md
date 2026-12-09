@@ -175,3 +175,15 @@ These are **not** verified and must not be reported as done until after the rele
 5. Not configured today, so no network request is expected either before or after release: GTM and Cloudflare Web Analytics (no `gtm` / `cloudflare` key in `analyticsTags`).
 
 No build, deploy, commit, merge or live-page check is claimed in this document.
+
+---
+
+## 10. Build repair note (`task_preview_repair_chganalytics0a7d2001_1`)
+
+The deploy agent reported `change_build_failed` against commit `9ad4aa12c7d64bf70cf56db58dd2a8bb8376a9ef`: that commit did not contain the site's only page, `dist/index.html`, and the repository has no build step that could produce it. The current source does contain the page:
+
+* `dist/index.html` exists, is the site's only page, and still ends with the config-driven loader hook `<script src="/analytics.js" defer></script>`.
+* The files the page relies on are present: `dist/analytics.js` (reads `analyticsTags` from `/site-config.json`), `dist/site-config.json` (identical to `lib/site-config.json`), `dist/calculator.js`, `dist/app.js`, `dist/style.css`.
+* The hook is now on its own line, preceded by a comment naming the vendors, so a version snapshot assembled from this change's touched files also carries `dist/index.html`.
+
+No build, test, preview or deploy result is claimed here; the deterministic runtime runs them after this commit.
