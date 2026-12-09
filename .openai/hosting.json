@@ -4,6 +4,6 @@
     "directory": "dist"
   },
   "csp": {
-    "production": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://plausible.shipsolo.io; connect-src 'self' https://*.google-analytics.com https://*.clarity.ms https://plausible.shipsolo.io; img-src 'self' data: https://*.google-analytics.com https://*.clarity.ms"
+    "production": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://static.cloudflareinsights.com https://cloudflareinsights.com https://plausible.shipsolo.io; connect-src 'self' https://*.google-analytics.com https://*.clarity.ms https://cloudflareinsights.com https://plausible.shipsolo.io; img-src 'self' data: https://*.google-analytics.com https://*.clarity.ms"
   }
 }
