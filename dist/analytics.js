@@ -5,7 +5,7 @@
   } catch (e) {
     return;
   }
-  if (host !== "howtogetsushi.com") return;
+  if (host !== "howtogetsushi.com" && host !== "www.howtogetsushi.com") return;
 
   function appendScript(src, attrs) {
     var el = document.createElement("script");
@@ -44,6 +44,18 @@
           (window.clarity.q = window.clarity.q || []).push(arguments);
         };
         appendScript("https://www.clarity.ms/tag/" + tags.clarity);
+      }
+
+      if (tags.gtm) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+        appendScript("https://www.googletagmanager.com/gtm.js?id=" + tags.gtm);
+      }
+
+      if (tags.cloudflare) {
+        appendScript("https://static.cloudflareinsights.com/beacon.min.js", {
+          "data-cf-beacon": JSON.stringify({ token: tags.cloudflare })
+        });
       }
 
       if (tags.plausible && tags.plausible.src && tags.plausible.domain) {
